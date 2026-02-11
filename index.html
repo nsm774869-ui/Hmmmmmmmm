@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Jaan ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Pages */
+.page{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  animation:fade 0.5s ease;
+}
+
+.active{
+  display:flex;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Image */
+img{
+  max-width:70%;
+  max-height:55vh;
+  border-radius:20px;
+  margin-bottom:15px;
+}
+
+/* Button */
+button{
+  margin-top:20px;
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* Heart container */
+#heartBox{
+  position:relative;
+  width:160px;
+  height:140px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* Heart halves */
+.half{
+  position:absolute;
+  font-size:130px;
+  transition:0.4s ease;
+}
+
+.left{
+  left:0;
+  clip-path:inset(0 50% 0 0);
+}
+
+.right{
+  right:0;
+  clip-path:inset(0 0 0 50%);
+}
+
+/* Shake */
+.shake{
+  animation:shake 0.3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-8px);}
+  50%{transform:translateX(8px);}
+  75%{transform:translateX(-6px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="https://img.sanishtech.com/u/8f8ff817cfe64986cd63277d2f39fac1.jpg">
+  <h2>YAH DEKHAO JAAN I'M SMILING 😊</h2>
+  <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>TAP ON THE HEART ❤️</h2>
+
+  <div id="heartBox">
+    <div class="half left">❤️</div>
+    <div class="half right">❤️</div>
+  </div>
+
+  <button id="nextBtn" style="display:none;" onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <img src="https://img.sanishtech.com/u/8f8ff817cfe64986cd63277d2f39fac1.jpg">
+  <h2>SEE JAAN I'M STILL SMILING 😊</h2>
+  <p style="max-width:80%; line-height:1.6;">
+    No matter kitni baar dil toot jaaye,  
+    main phir bhi muskuraunga sirf tumhare liye.  
+    Kyunki tum meri aadat nahi, meri zindagi ho.  
+    ❤️
+  </p>
+</div>
+
+<audio id="breakSound">
+  <source src="https://www.soundjay.com/misc/sounds/glass-breaking-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tapCount=0;
+
+const heartBox=document.getElementById("heartBox");
+const left=document.querySelector(".left");
+const right=document.querySelector(".right");
+const breakSound=document.getElementById("breakSound");
+const nextBtn=document.getElementById("nextBtn");
+
+heartBox.addEventListener("click",function(){
+
+  tapCount++;
+
+  heartBox.classList.add("shake");
+  setTimeout(()=>heartBox.classList.remove("shake"),300);
+
+  if(tapCount<5){
+    left.style.transform="translateX(-"+(tapCount*5)+"px)";
+    right.style.transform="translateX("+(tapCount*5)+"px)";
+  }
+
+  if(tapCount===5){
+    left.style.transform="translateX(-60px) rotate(-20deg)";
+    right.style.transform="translateX(60px) rotate(20deg)";
+    breakSound.play();
+    nextBtn.style.display="block";
+  }
+
+});
+
+function nextPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+</script>
+
+</body>
+  </html>
